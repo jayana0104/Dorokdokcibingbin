@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Testimoni — UMKM Dorokdok Cibingbin</title>
+  <link rel="stylesheet" href="css/style.css">
+  <style>
+    .testimoni-container {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 20px;
+      margin-top: 20px;
+    }
+    .testimoni-card {
+      background: #fff;
+      border-radius: 12px;
+      padding: 20px;
+      box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+      transition: transform 0.2s;
+    }
+    .testimoni-card:hover {
+      transform: translateY(-5px);
+    }
+    .testimoni-card p {
+      font-style: italic;
+      color: #444;
+      margin-bottom: 10px;
+    }
+    .testimoni-card span {
+      font-weight: bold;
+      color: #222;
+      font-size: 0.9em;
+    }
+  </style>
+</head>
+<body>
+  <div id="header"></div> <!-- header otomatis via script.js -->
+
+  <main class="container single">
+    <h1>Testimoni</h1>
+
+    <h2>Kirim Testimoni Anda</h2>
+    <iframe src="https://docs.google.com/spreadsheets/d/1e2mfx7-NDc7lZzxSvU7aKA6mc5kfE537MiwScCo9WCA/edit?resourcekey=&gid=1806806042#gid=1806806042"
+            width="100%" height="500" frameborder="0">
+      Memuat…
+    </iframe>
+
+    <h2>Testimoni Terbaru</h2>
+    <div class="testimoni-container" id="testimoni-container">
+      <p>Memuat testimoni...</p>
+    </div>
+  </main>
+
+  <div id="footer"></div> <!-- footer otomatis via script.js -->
+
+  <script src="js/script.js"></script>
+  <script>
+    // Ganti dengan URL CSV Google Sheet kamu
+    const sheetURL = "https://docs.google.com/spreadsheets/d/e/SHEET_ID/pub?output=csv";
+
+    async function loadTestimoni() {
+      try {
+        const res = await fetch(sheetURL);
+        const text = await res.text();
+        const rows = text.split("\n").slice(1); // skip header
+        const container = document.getElementById("testimoni-container");
+        container.innerHTML = "";
+
+        rows.forEach(row => {
+          if (!row.trim()) return;
+          const [timestamp, nama, pesan] = row.split(",").map(cell => cell.replace(/^"|"$/g, ""));
+          const card = document.createElement("div");
+          card.className = "testimoni-card";
+          card.innerHTML = `<p>"${pesan}"</p><span>— ${nama}</span>`;
+          container.appendChild(card);
+        });
+      } catch (err) {
+        document.getElementById("testimoni-container").innerHTML = "<p>Gagal memuat testimoni.</p>";
+        console.error(err);
+      }
+    }
+
+    loadTestimoni();
+  </script>
+</body>
+</html>

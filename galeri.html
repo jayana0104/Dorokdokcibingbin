@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Galeri — UMKM Dorokdok Cibingbin</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+ <!-- Header -->
+  <div id="header-placeholder"></div>
+
+  <!-- Konten Galeri -->
+  <main class="container single">
+    <h1>Galeri</h1>
+    <p class="muted">Klik gambar untuk memperbesar.</p>
+    <div class="gallery" id="gallery">
+      <img src="images/produksi.jpeg" alt="Galeri 1" onclick="openLightbox(this)">
+      <img src="images/dorokdok1.jpeg" alt="Galeri 2" onclick="openLightbox(this)">
+      <img src="images/kering1.jpg" alt="Galeri 3" onclick="openLightbox(this)">
+      <img src="images/sanggrai.jpg" alt="Galeri 4" onclick="openLightbox(this)">
+    </div>
+  </main>
+
+  <!-- Lightbox -->
+  <div class="lightbox" id="lightbox" onclick="closeLightbox()">
+    <img id="lightbox-img" alt="Preview">
+  </div>
+
+    <!-- Panggil footer -->
+<div id="footer-placeholder"></div>
+
+  <script src="js/loader.js"></script>
+
+  <script src="js/script.js"></script>
+</body>
+</html>
